@@ -1,4 +1,5 @@
 import type { ChartData } from "../types";
+import { toChartNumber } from "./chartValue";
 
 /**
  * The hover transition shared by the polar fill shapes (pie wedge, radial bar):
@@ -9,8 +10,8 @@ export const POLAR_HOVER_TRANSITION = "fill-opacity 0.2s ease, filter 0.2s ease"
 
 export function sortByValueDescending<T extends ChartData>(data: T, dataKey: string): T {
   return [...data].sort((a, b) => {
-    const aVal = Number(a[dataKey]) || 0;
-    const bVal = Number(b[dataKey]) || 0;
+    const aVal = toChartNumber(a[dataKey]) ?? 0;
+    const bVal = toChartNumber(b[dataKey]) ?? 0;
     return bVal - aVal;
   }) as T;
 }

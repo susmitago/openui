@@ -157,3 +157,25 @@ describe("computeYDomain: stacked areas with missing values", () => {
     expect(computeYDomain(data, ["a", "b"], true, "sign")).toEqual([0, 7]);
   });
 });
+
+describe("computeYDomain: non-finite values", () => {
+  const data = [
+    { m: "Jan", a: 10, b: -4 },
+    { m: "Feb", a: Infinity, b: -Infinity },
+    { m: "Mar", a: "Infinity", b: NaN },
+  ];
+
+  it("unstacked: ignores them and keeps the finite extent", () => {
+    expect(computeYDomain(data, ["a", "b"], false)).toEqual([-4, 10]);
+    expect(computeYDomain([{ m: "Jan", a: "Infinity" }], ["a"], false)).toEqual([0, 0]);
+  });
+
+  it("stacked: ignores them with either offset", () => {
+    expect(computeYDomain(data, ["a", "b"], true, "sign")).toEqual([-4, 10]);
+    expect(computeYDomain(data, ["a", "b"], true, "none")).toEqual([0, 10]);
+  });
+
+  it("grouped: ignores them in a slot of one series", () => {
+    expect(computeYDomain(data, ["a", "b"], false, "sign", { a: "x", b: "y" })).toEqual([-4, 10]);
+  });
+});

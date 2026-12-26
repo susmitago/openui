@@ -25,7 +25,7 @@ type Segment = { key: string; from: number; to: number; rounded: boolean };
 export function getBarSegments(row: ChartRow, keys: string[]): Segment[] {
   if (keys.length === 1) {
     const key = keys[0]!;
-    return [{ key, from: 0, to: Number(row[key]) || 0, rounded: true }];
+    return [{ key, from: 0, to: toChartNumber(row[key]) ?? 0, rounded: true }];
   }
 
   const segments: Segment[] = [];

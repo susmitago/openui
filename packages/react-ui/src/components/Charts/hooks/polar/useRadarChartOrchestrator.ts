@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import type { ChartColorPalette } from "../../../ThemeProvider";
 import type { ChartData } from "../../types";
 import { buildContainerStyle } from "../../utils/buildContainerStyle";
+import { toChartNumber } from "../../utils/chartValue";
 import { useChartData } from "../core/useChartData";
 import { useChartHover } from "../core/useChartHover";
 import { useChartShell } from "../core/useChartShell";
@@ -95,7 +96,7 @@ export function useRadarChartOrchestrator<T extends ChartData>({
     let max = 0;
     for (const row of data) {
       for (const key of dataKeys) {
-        const val = Number(row[key]) || 0;
+        const val = toChartNumber(row[key]) ?? 0;
         if (val > max) max = val;
       }
     }

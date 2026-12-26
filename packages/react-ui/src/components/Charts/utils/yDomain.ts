@@ -21,6 +21,9 @@ export type StackOffset = "sign" | "none";
  * `"none"`: the extent covers every intermediate running total of each row.
  * All-non-negative data yields `[0, max]` either way.
  *
+ * Missing and non-finite values (see `toChartNumber`) count as 0, so one
+ * `Infinity` in the data cannot make the domain unbounded.
+ *
  * Single source of truth for BOTH `useYScale` (the rendered scale) and
  * `useYAxisWidth` (tick-label measurement): the measured ticks are exactly the
  * rendered ones by construction, including stacked totals — the old width hook
@@ -54,7 +57,7 @@ export const computeYDomain = (
       let positiveSum = 0;
       let negativeSum = 0;
       for (const key of dataKeys) {
-        const value = Number(row[key]) || 0;
+        const value = toChartNumber(row[key]) ?? 0;
         if (value >= 0) positiveSum += value;
         else negativeSum += value;
       }
@@ -65,7 +68,7 @@ export const computeYDomain = (
         let positiveSum = 0;
         let negativeSum = 0;
         for (const key of slot) {
-          const value = slot.length === 1 ? Number(row[key]) || 0 : (toChartNumber(row[key]) ?? 0);
+          const value = toChartNumber(row[key]) ?? 0;
           if (value >= 0) positiveSum += value;
           else negativeSum += value;
         }
@@ -74,7 +77,7 @@ export const computeYDomain = (
       }
     } else {
       for (const key of dataKeys) {
-        const value = Number(row[key]) || 0;
+        const value = toChartNumber(row[key]) ?? 0;
         if (value > max) max = value;
         if (value < min) min = value;
       }

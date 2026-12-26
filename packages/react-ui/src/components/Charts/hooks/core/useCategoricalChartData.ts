@@ -57,7 +57,7 @@ export function useCategoricalChartData<T extends ChartData>({
     () =>
       sortedData.reduce((sum, row) => {
         if (hiddenSlices.has(String(row[catKey]))) return sum;
-        return sum + (Number(row[valKey]) || 0);
+        return sum + (toChartNumber(row[valKey]) ?? 0);
       }, 0),
     [sortedData, catKey, valKey, hiddenSlices],
   );

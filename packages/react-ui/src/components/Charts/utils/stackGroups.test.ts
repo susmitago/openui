@@ -34,3 +34,11 @@ it("sizes the domain to each visible stack rather than the total of the row", ()
     -12, 17,
   ]);
 });
+
+it("draws a lone non-finite value as an empty segment, like a missing one", () => {
+  for (const value of [Infinity, -Infinity, "Infinity", null]) {
+    expect(getBarSegments({ a: value }, ["a"])).toEqual([
+      { key: "a", from: 0, to: 0, rounded: true },
+    ]);
+  }
+});

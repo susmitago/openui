@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { formatPercentage, getSliceStyle, radarPresentRuns } from "./polarUtils";
+import {
+  formatPercentage,
+  getSliceStyle,
+  radarPresentRuns,
+  sortByValueDescending,
+} from "./polarUtils";
 
 describe("getSliceStyle (pie/radial hover dim)", () => {
   it("returns no styles when nothing is hovered", () => {
@@ -56,5 +61,22 @@ describe("radarPresentRuns (radar gaps at missing axes)", () => {
 
   it("no axis has a value: no runs", () => {
     expect(radarPresentRuns([false, false, false])).toEqual([]);
+  });
+});
+
+describe("sortByValueDescending (pie/radial slice order)", () => {
+  it("sorts non-finite values with the missing ones, after every positive value", () => {
+    const data = [
+      { m: "bad", v: Infinity },
+      { m: "small", v: 1 },
+      { m: "none", v: null },
+      { m: "big", v: 9 },
+    ];
+    expect(sortByValueDescending(data, "v").map((row) => row.m)).toEqual([
+      "big",
+      "small",
+      "bad",
+      "none",
+    ]);
   });
 });

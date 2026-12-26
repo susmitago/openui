@@ -120,7 +120,7 @@ function AreaChartImpl<T extends AreaChartData>({
     if (stacked) return keys;
     for (const key of orch.data.dataKeys) {
       let max = -Infinity;
-      for (const row of data) max = Math.max(max, Number(row[key]) || 0);
+      for (const row of data) max = Math.max(max, toChartNumber(row[key]) ?? 0);
       if (max <= 0) keys.add(key);
     }
     return keys;
